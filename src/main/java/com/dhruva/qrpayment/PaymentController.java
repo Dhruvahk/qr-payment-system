@@ -1,46 +1,32 @@
 package com.dhruva.qrpayment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import com.dhruva.qrpayment.LoginRequest;
 import java.time.LocalDateTime;
-
-
+import java.util.List;
 @RestController
 @CrossOrigin
 public class PaymentController {
-
     @Autowired
-    private UserRepository userRepository;
+    private PaymentService paymentService;
 
-    @Autowired
-    private TransactionRepository transactionRepository;
+        @PostMapping("/pay")
+        public PaymentResponse pay(@RequestBody PaymentRequest request) {
+            return paymentService.pay(request);
 
-    @PostMapping("/pay")
-    public String pay(@RequestBody PaymentRequest request) {
-
-        User user = userRepository.findById(request.getUserId()).orElse(null);
-        if (user == null) {
-            return "User Not Found";
-        }
-
-        if (!user.getPassword().equals(request.getPassword())) {
-            return "Wrong Password";
-        }
-
-        if (user.getBalance() < request.getAmount()) {
-            return "Insufficient Balance";
-        }
-
-        user.setBalance(user.getBalance() - request.getAmount());
-        userRepository.save(user);
-
-        Transaction txn = new Transaction();
-        txn.setUserId(user.getId());
-        txn.setAmount(request.getAmount());
-        txn.setStatus("SUCCESS");
-        txn.setTimestamp(LocalDateTime.now());
-
-        transactionRepository.save(txn);
-
-        return "SUCCESS";
     }
+    @PostMapping("/register")
+    public PaymentResponse register(@RequestBody RegisterRequest request) {
+        return paymentService.register(request);
+    }
+
+    @PostMapping("/login")
+    public PaymentResponse login(@RequestBody LoginRequest request) {
+        return paymentService.login(request);
+    }
+    @GetMapping("/transactions/{userId}")
+    public List<Transaction> getTransactions(@PathVariable Integer userId) {
+        return paymentService.getUserTransactions(userId);
+    }
+
 }
