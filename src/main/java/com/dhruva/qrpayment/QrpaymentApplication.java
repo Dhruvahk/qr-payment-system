@@ -11,7 +11,7 @@ public class QrpaymentApplication {
     public static void main(String[] args) {
 
         ApplicationContext context = SpringApplication.run(QrpaymentApplication.class, args);
-
+//this is the
         BCryptPasswordEncoder encoder = context.getBean(BCryptPasswordEncoder.class);
     }
 }

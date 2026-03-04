@@ -98,7 +98,7 @@ public class PaymentService {
         System.out.println("Encoder object: " + passwordEncoder);
         if (user == null) {
             response.setStatus("FAILED");
-            response.setMessage("User not found");
+            response.setMessage("User not found"+"no");
             return response;
         }
 
